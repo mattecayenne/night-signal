@@ -1,0 +1,27 @@
+---
+import { renderBody, renderHead } from '../render.ts';
+import { routes, type Route } from '../site.ts';
+import { studio } from '../content/studio.ts';
+import { policiesReady } from '../content/policies.ts';
+
+export function getStaticPaths() {
+  return routes().map(route => ({ params: { route: route || undefined }, props: { route } }));
+}
+
+const { route } = Astro.props as { route: Route };
+const preview = import.meta.env.PUBLIC_STUDIO_MODE !== 'production';
+const forms = import.meta.env.PROD && import.meta.env.PUBLIC_STUDIO_FORMS === 'enabled';
+
+if (!preview && (!studio.ownerApproved || !studio.email?.trim() || !policiesReady || !forms)) {
+  throw new Error('Before the public build, complete the privacy and service terms, add the studio email, enable the Netlify form, and confirm owner approval.');
+}
+
+const context = { preview, forms };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Fragment set:html={renderHead(route, context)} />
+  </head>
+  <body set:html={renderBody(route, context)}></body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "night-signal-studio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^26.13.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check && tsc --noEmit",
+    "build": "astro build",
+    "preview": "astro preview",
+    "preview:files": "node scripts/export-preview.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3",
+    "@types/node": "26.6.6"
+  }
+}

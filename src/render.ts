@@ -12,6 +12,17 @@ function button(label: string, url: string, kind = 'primary') {
   return `<a class="button button--${kind}" href="${e(url)}">${e(label)}${arrow}</a>`;
 }
 
+function socialLinks(route: Route, context: SiteContext) {
+  if (!studio.social.length) return '';
+  const labels = {
+    instagram: `${studio.name} on Instagram`,
+    telegram: `Message ${studio.name} on Telegram`,
+  };
+  return `<div class="social-links" role="group" aria-label="Social links">
+    ${studio.social.map(({ platform, url }) => `<a class="social-link" href="${e(url)}" aria-label="${e(labels[platform])}"><img src="${assetUrl(`icons/${platform}.svg`, route, context)}" alt="" width="20" height="20"></a>`).join('')}
+  </div>`;
+}
+
 function header(route: Route, context: SiteContext) {
   const link = (to: Route) => pageUrl(to, route, context);
   return `<a class="skip" href="#main">Skip to content</a>
@@ -37,12 +48,12 @@ function footer(route: Route, context: SiteContext) {
       </div>
       <nav aria-label="Footer navigation">
         ${studio.email ? `<a href="mailto:${e(studio.email)}">${e(studio.email)}</a>` : ''}
-        ${studio.social.map(item => `<a href="${e(item.url)}">${e(item.label)}</a>`).join('')}
+        ${socialLinks(route, context)}
         <a href="${link('privacy')}">Privacy</a>
         <a href="${link('terms')}">Service terms</a>
       </nav>
     </div>
-    ${context.preview ? `<div class="frame footer-note">Studio preview · ${e(studio.name)} is a working name.</div>` : ''}
+    ${context.preview ? '<div class="frame footer-note">Studio preview</div>' : ''}
   </footer>`;
 }
 
@@ -150,7 +161,8 @@ function home(context: SiteContext) {
   </section>
   <section class="section closing" aria-labelledby="contact-title">
     <div class="frame closing-inner"><div><h2 id="contact-title">Have a track in mind?</h2><p>Tell us what you’re working on.</p></div>
-    ${button('Start a project', start)}</div>
+      <div class="closing-actions">${button('Start a project', start)}${socialLinks('', context)}</div>
+    </div>
   </section>`;
 }
 
@@ -254,13 +266,22 @@ function policyPage(route: 'privacy' | 'terms', context: SiteContext) {
 }
 
 export function renderHead(route: Route, context: SiteContext) {
+  const title = e(route ? `${titles[route]} | ${studio.name}` : `${studio.name} | Mixing & Mastering`);
+  const description = e(copy.description);
   return `<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="${e(copy.description)}">
+    <meta name="description" content="${description}">
     <meta name="theme-color" content="#0B090F">
-    <meta name="studio-page" content="night-signal">
+    <meta name="studio-page" content="${e(studio.name)}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="${e(studio.name)}">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${description}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="${title}">
+    <meta name="twitter:description" content="${description}">
     ${context.preview ? '<meta name="robots" content="noindex, nofollow">' : ''}
-    <title>${e(route ? `${titles[route]} | ${studio.name}` : `${studio.name} | Mixing & Mastering`)}</title>
+    <title>${title}</title>
     <link rel="icon" href="${assetUrl('favicon.svg', route, context)}" type="image/svg+xml">
     <link rel="stylesheet" href="${assetUrl('studio.css', route, context)}">`;
 }

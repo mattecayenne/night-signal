@@ -2,14 +2,17 @@ type Studio = {
   name: string;
   wordmark: readonly string[];
   email?: string;
-  social: readonly { label: string; url: string }[];
+  social: readonly { platform: 'instagram' | 'telegram'; url: string }[];
   ownerApproved: boolean;
 };
 
 export const studio: Studio = {
-  name: 'Night Signal',
-  wordmark: ['Night', 'Signal'],
-  social: [],
+  name: 'Yessirski Studios',
+  wordmark: ['Yessirski', 'Studios'],
+  social: [
+    { platform: 'instagram', url: 'https://www.instagram.com/yessirskistudios/' },
+    { platform: 'telegram', url: 'https://t.me/YessirskiStudiosBot' },
+  ],
   ownerApproved: false,
 };
 

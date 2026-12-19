@@ -1,6 +1,6 @@
-# Night Signal — studio website
+# Yessirski Studios
 
-Night Signal is the working name for this English-language preview. The site uses Astro in static mode, TypeScript, plain CSS, and Netlify Forms. The preview includes an original demo and a brief you can fill in locally.
+The Yessirski Studios website uses Astro in static mode, TypeScript, plain CSS, and Netlify Forms. The English-language preview includes an original demo and a brief you can fill in locally.
 
 ## Run locally
 

@@ -9,7 +9,7 @@ const at = (relativePath) => new URL(relativePath, preview);
 const context = { preview: true, forms: false, filePreview: true };
 
 await mkdir(preview, { recursive: true });
-for (const asset of ['favicon.svg', 'studio.css', 'fonts', 'media', 'scripts']) {
+for (const asset of ['favicon.svg', 'studio.css', 'fonts', 'icons', 'media', 'scripts']) {
   await cp(new URL(`public/${asset}`, root), at(asset), { recursive: true });
 }
 await mkdir(at('demo/'), { recursive: true });

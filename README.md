@@ -17,6 +17,30 @@ Open the URL printed by Astro. For the static output, run `npm run build` and `n
 
 `npm install` needs registry access for the first install. Generate and commit the resulting `package-lock.json`, then use `npm ci` for subsequent installs. This workspace could not reach the npm registry or write its Git metadata.
 
+## Telegram inquiry bot on macOS
+
+Use Node 26 from `.nvmrc`. The bot runs as a separate long-polling process. It uses the website’s service choices and creative hints, with Telegram as the reply channel. It keeps drafts in memory per private chat until submission, `/cancel`, or process exit.
+
+1. Put `TELEGRAM_BOT_TOKEN` in a local `.env.telegram` file at the project root. This file is ignored by Git. Restrict its permissions with `chmod 600 .env.telegram`.
+2. Start the bot with the command below. From the studio owner’s Telegram account, open the bot in a private chat and send `/start`, then `/myid`.
+3. Stop the process with Control-C. Add `TELEGRAM_ADMIN_CHAT_ID` to `.env.telegram` using the ID the bot returned. Start it again with the same command. Run one poller for this bot. If Telegram reports a polling conflict, stop the other poller or check the bot’s webhook configuration. [Telegram Bot API](https://core.telegram.org/bots/api#getupdates)
+
+```sh
+nvm use
+node --env-file=.env.telegram scripts/telegram-bot.mjs
+```
+
+Verify the following with dummy project details. Use separate controlled Telegram accounts for the artist and studio owner so you can verify both sides of the flow.
+
+| Scenario | Expected result |
+| --- | --- |
+| Complete submission | Send `/start`, choose **Start a project**, and answer the questions. Try **Skip** on an optional question. The selected service’s hint appears with the notes when a hint is configured. Tap **Submit** after reviewing the summary. The owner receives one private message with the complete brief and a **Message artist** link. The artist receives confirmation after Telegram accepts that message. |
+| Missing username | Use a controlled artist account without a public username. Complete the brief and check that the bot offers the website brief. Add a username in Telegram Settings, tap **I've added a username**, and verify the existing answers return in the summary. |
+| Cancellation | Start a brief, answer a question, then send `/cancel`. Start another brief and verify it begins at the name question. |
+| Notification failure | From the controlled owner account, block the bot before the artist taps **Submit**. Verify the artist sees a retry prompt and the draft remains. Unblock the bot, send `/start` from the owner account, and tap **Submit** again from the artist account. Check the owner message and the artist confirmation. |
+
+Owner notifications are retried only when the artist taps **Submit** again. If a request times out after Telegram has delivered it, a manual retry can duplicate the owner message. For local automated checks with a mocked Telegram API, run `node --test scripts/telegram-bot.test.mjs`.
+
 ## Edit business inputs
 
 | File | Edit |

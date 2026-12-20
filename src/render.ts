@@ -1,5 +1,6 @@
 import { approvedWork, demo, heroImage, isComparison, type Comparison } from './content/media.ts';
 import { privacy, terms } from './content/policies.ts';
+import { projectBrief as brief } from './content/project-brief.ts';
 import { services } from './content/services.ts';
 import { copy, studio } from './content/studio.ts';
 import { assetUrl, escapeHtml as e, featured, hasWorkPage, pageUrl, titles, type Route, type SiteContext } from './site.ts';
@@ -199,26 +200,26 @@ function projectPage(context: SiteContext) {
         <div hidden><label>Leave this field blank <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label></div>
         <p id="form-note">${context.forms ? 'Fields marked optional can be left blank.' : 'Preview only. You can try the fields; this form does not send or save a brief.'}</p>
         <div class="field-pair">
-          <label>Name or artist name<input name="name" type="text" autocomplete="name" required maxlength="100"></label>
-          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label>${e(brief.name.label)}<input name="name" type="text" autocomplete="name" required maxlength="${brief.name.maxLength}"></label>
+          <label>${e(brief.email.label)}<input name="email" type="email" autocomplete="email" required maxlength="${brief.email.maxLength}"></label>
         </div>
-        <label>Service<select required name="service">
+        <label>${e(brief.service.label)}<select required name="service">
           <option value="">Choose a service</option>
           ${services.map(service => `<option value="${e(service.id)}"${service.creativePrompt ? ` data-creative-prompt="${e(service.creativePrompt)}"` : ''}>${e(service.name)}</option>`).join('')}
         </select></label>
         <div class="field-pair">
-          <label>Track count <small>Optional</small><input name="track-count" type="number" min="1" max="200" step="1" inputmode="numeric"></label>
-          <label>Target date <small>Optional</small><input name="target-date" type="date" max="9999-12-31"></label>
+          <label>${e(brief.trackCount.label)} <small>Optional</small><input name="track-count" type="number" min="${brief.trackCount.min}" max="${brief.trackCount.max}" step="1" inputmode="numeric"></label>
+          <label>${e(brief.targetDate.label)} <small>Optional</small><input name="target-date" type="date" max="${brief.targetDate.max}"></label>
         </div>
         <div>
-          <label for="project-notes">Notes or creative direction</label>
-          <textarea id="project-notes" name="notes" required maxlength="2000" rows="5" aria-describedby="creative-notes-prompt notes-help"></textarea>
+          <label for="project-notes">${e(brief.notes.label)}</label>
+          <textarea id="project-notes" name="notes" required maxlength="${brief.notes.maxLength}" rows="5" aria-describedby="creative-notes-prompt notes-help"></textarea>
           <small id="creative-notes-prompt" class="help" aria-live="polite"></small>
-          <small id="notes-help" class="help">Tell us what’s ready and what you want to change. Keep audio and private file links out of your brief. 2,000 characters max.</small>
+          <small id="notes-help" class="help">${e(brief.notes.hint)} ${brief.notes.maxLength.toLocaleString('en-US')} characters max.</small>
         </div>
-        <label>Reference track link <small>Optional</small>
-          <input name="reference" type="url" inputmode="url" placeholder="https://" maxlength="500" pattern="https?://.+" aria-describedby="reference-help">
-          <small id="reference-help" class="help">Use a public link for a reference track.</small>
+        <label>${e(brief.reference.label)} <small>Optional</small>
+          <input name="reference" type="url" inputmode="url" placeholder="https://" maxlength="${brief.reference.maxLength}" pattern="https?://.+" aria-describedby="reference-help">
+          <small id="reference-help" class="help">${e(brief.reference.hint)}</small>
         </label>
         <div class="field-pair">
           <label>Preferred contact channel <small>Optional</small><select name="contact-channel"><option value="">Email</option><option>Telegram</option><option>Instagram</option><option>Other</option></select></label>

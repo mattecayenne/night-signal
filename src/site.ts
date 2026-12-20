@@ -1,12 +1,13 @@
 import { approvedWork, isComparison } from './content/media.ts';
 import { studio } from './content/studio.ts';
 
-export type Route = '' | 'services' | 'start' | 'work' | 'privacy' | 'terms';
+export type Route = '' | 'services' | 'merch' | 'start' | 'work' | 'privacy' | 'terms';
 export type SiteContext = { preview: boolean; forms: boolean; filePreview?: boolean };
 
 export const titles: Record<Route, string> = {
   '': studio.name,
   services: 'Services',
+  merch: 'Merch',
   start: 'Start a project',
   work: 'Selected work',
   privacy: 'Privacy',
@@ -17,7 +18,7 @@ export const hasWorkPage = approvedWork.length >= 2;
 export const featured = approvedWork.find(isComparison);
 
 export function routes(): Route[] {
-  return ['', 'services', 'start', 'privacy', 'terms', ...(hasWorkPage ? ['work' as const] : [])];
+  return ['', 'services', 'merch', 'start', 'privacy', 'terms', ...(hasWorkPage ? ['work' as const] : [])];
 }
 
 export function pageUrl(route: Route, from: Route, context: SiteContext) {

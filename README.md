@@ -48,6 +48,7 @@ Owner notifications are retried only when the artist taps **Submit** again. If a
 | `src/content/studio.ts` | Studio name and wordmark lines, email, social URLs, service line, process, and FAQ |
 | `src/content/services.ts` | Service names and scope, required source files, deliverables, creative brief prompts, and any approved price, currency, turnaround, revision allowance, or track limit |
 | `src/content/media.ts` | Hero paths and owner-approved work. The first approved comparison is featured on Home. Work and its navigation link appear when there are two or more approved entries. |
+| `src/content/merch.ts` | Merch photos, prices and currencies, sizes, size guides, shipping estimates, and approved Stripe Payment Links |
 | `src/content/policies.ts` | Owner-reviewed treatment of form data, payment, project files, cancellation and refunds, access, and retention |
 | `public/studio.css`, `public/favicon.svg` | Visual identity and favicon. The matching inline bat lives in `src/render.ts`. |
 
@@ -56,6 +57,27 @@ Add public, approved work files under `public/media/` and use paths such as `med
 The preview comparison, **After Hours**, is an original synthesized instrumental with a rough and processed mix of the same 15-second arrangement. Both source renders measured −16 LUFS integrated before Opus encoding. The preview outputs are built from `assets/` only in preview mode. Geist and Liberation Sans are self-hosted with their licenses in `public/fonts/`.
 
 The built-in image generator produced the atmospheric speaker-grille photograph. The responsive assets are `public/media/speaker-grille-720.webp` and `public/media/speaker-grille-1440.webp`. The generation prompt was “Generate a 3:2 landscape editorial macro photograph for an underground music mixing studio website. One object only: the circular black perforated metal grille of an unbranded studio monitor speaker, filling the right three quarters of the frame with the rim partially cropped, viewed obliquely from very close so circular contours sweep diagonally from top right to lower center. Dense metal perforations with visible rough texture. A single grazing midnight-violet and electric lavender light catches the upper right edge and part of the grille with a soft falloff into velvety near-black. Soft analog film grain and deep black shadows, warm monochromatic purple highlights. Moody tactile independent record sleeve photography, subdued tones but still a clearly readable speaker grille. Left quarter rolls into completely dark negative space. Black backdrop, no room, no other equipment, no people, no text, no typography, no bat, no logos, no illustration, no neon strips, no watermark.”
+
+## Merch catalog
+
+The two examples and their generated clothing photos are for staging. Public builds display “First drop coming soon” until `approvedMerch` contains a product. Add approved product images to `public/media/` and use relative asset paths such as `media/approved-tee.webp`. Enter the real price and currency, sizes currently available, size guide, and estimated shipping before listing a product.
+
+Set `checkout.item` to a Stripe Payment Link when the hosted checkout handles size selection. Use `checkout.sizes` for links that sell a specific size. The site renders checkout links only for approved products on public builds and only accepts `https://buy.stripe.com/` Payment Links. Confirm the product, price, size, and shipping settings in the Stripe Dashboard before releasing a link. [Stripe Payment Links](https://docs.stripe.com/payment-links/share)
+
+The built-in image generator produced the staging photos, optimized at 480 and 960 pixels in `assets/merch/`.
+
+<details>
+<summary>Image generation prompts</summary>
+
+**Heavyweight Black Tee**
+
+> Use case: product-mockup. Square minimalist ecommerce product photograph of a single heavyweight black short-sleeve T-shirt, front view, laid flat neatly with sleeves relaxed and arranged symmetrically, centered and fully visible with 12% padding on all sides. Blank unbranded black ring-spun heavyweight cotton jersey, structured wide crew neck with visible ribbing, slightly boxy fit, opaque deep near-black with realistic tonal texture and seam details. Matte uniform graphite studio backdrop, subtly plum-toned charcoal, lighter than the shirt. Soft large directional studio light from upper left and restrained soft shadows, straight-on orthographic overhead composition, understated premium streetwear catalog. One item, no person, no props, no lettering, no label, no artwork, no visible branding. No collage, clean edges, highly realistic textile detail.
+
+**Washed Charcoal Hoodie**
+
+> Use case: product-mockup. Square minimalist ecommerce product photograph of a single washed charcoal pullover hoodie, front view, laid flat neatly with sleeves relaxed and arranged symmetrically, hood shaped neatly so the neckline and front are visible. Centered and fully visible with 12% padding on all sides. Blank unbranded heavy garment-dyed cotton, muted washed charcoal gray with realistic slight fading at seams, front kangaroo pocket, ribbed cuffs and hem, simple tonal drawcords. Matte uniform graphite studio backdrop, subtly plum-toned charcoal. Soft large directional studio light from upper left and restrained soft shadows, straight-on orthographic overhead composition, understated premium streetwear catalog. One item, no person, no props, no lettering, no label, no artwork, no visible branding. No collage, clean edges, highly realistic textile detail.
+
+</details>
 
 ## Netlify setup and release
 

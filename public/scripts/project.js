@@ -21,7 +21,13 @@
 
   const isPreview = form.hasAttribute('data-preview') || location.protocol === 'file:' ||
     ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-  if (isPreview) submit.disabled = true;
+  if (isPreview) {
+    submit.disabled = true;
+    const available = form.querySelector('[data-inquiries-available]');
+    const unavailable = form.querySelector('[data-inquiries-unavailable]');
+    if (available instanceof HTMLElement) available.hidden = true;
+    if (unavailable instanceof HTMLElement) unavailable.hidden = false;
+  }
 
   /** @param {string} message */
   function showStatus(message) {

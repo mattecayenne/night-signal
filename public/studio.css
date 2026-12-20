@@ -182,15 +182,30 @@ section[id], #listen { scroll-margin-top: 24px; }
 .site-footer { border-top: 1px solid var(--rule); }
 .footer-inner { display: flex; justify-content: space-between; align-items: flex-start; padding-block: 30px; gap: 20px; }
 .footer-inner p { margin-top: 7px; }
-.footer-inner p, .footer-inner nav, .footer-note { font-size: .85rem; }
+.footer-inner p, .footer-inner nav { font-size: .85rem; }
 .footer-inner nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 .footer-inner nav a:hover { color: var(--accent); }
-.footer-note { padding-bottom: 23px; color: var(--muted); }
 
 .subpage { padding-block: clamp(45px, 6vw, 92px); }
 .sub-intro { margin-bottom: clamp(32px, 5.3vw, 74px); }
 .sub-intro h1 { font-size: clamp(52px, 9vw, 128px); }
 .sub-intro p { margin-top: 14px; max-width: 56ch; font-size: clamp(16px, 1.6vw, 21px); }
+.merch-page .sub-intro { margin-bottom: clamp(22px, 3.5vw, 44px); }
+.merch-page .sub-intro h1 { font-size: clamp(52px, 7vw, 100px); }
+.merch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3.5vw, 42px); max-width: 1120px; }
+.merch-item { min-width: 0; }
+.merch-photo { width: 100%; height: auto; border: 1px solid var(--rule); background: var(--raised); }
+.merch-item-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-block: 20px 7px; }
+.merch-item h2 { font-size: clamp(26px, 3vw, 40px); }
+.merch-price { color: var(--ink); font-weight: 700; }
+.merch-info { display: grid; gap: 6px; margin-block: 12px; font-size: .94rem; }
+.merch-info div { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.merch-info dt { font-weight: 700; }
+.merch-info dd { margin: 0; color: var(--muted); }
+.merch-size-guide { border-top: 1px solid var(--rule); margin-top: 12px; }
+.merch-size-guide summary { min-height: 44px; padding-block: 10px; font-size: .94rem; }
+.merch-size-guide p { margin-bottom: 10px; }
+.merch-buy { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .service-index { display: flex; gap: 1px 28px; flex-wrap: wrap; padding-bottom: 12px; }
 .service-detail { padding-block: clamp(25px, 4vw, 65px); border-top: 1px solid var(--rule); }
 .service-detail h2 { font-size: clamp(34px, 4.5vw, 61px); }
@@ -246,7 +261,7 @@ section[id], #listen { scroll-margin-top: 24px; }
   .hero-mark { width: 47px; height: 47px; bottom: 31px; }
   .hero-mark svg { width: 29px; }
   .hero-actions { margin-top: 20px; gap: 4px 16px; }
-  .split, .project-grid { grid-template-columns: 1fr; }
+  .split, .project-grid, .merch-grid { grid-template-columns: 1fr; }
   .desktop-break { display: none; }
   .steps { grid-template-columns: 1fr; gap: 20px; }
   .steps li { padding-top: 13px; }
@@ -255,8 +270,8 @@ section[id], #listen { scroll-margin-top: 24px; }
   .field-pair { gap: 12px; }
 }
 @media (max-width: 390px) {
-  .header-inner { gap: 8px; }
-  .header-inner nav { gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  .header-inner { gap: 8px; padding-block: 6px; }
+  .header-inner nav { gap: 4px 10px; justify-content: flex-end; flex-wrap: wrap; }
   .brand svg { width: 23px; }
   .comparison-top { flex-wrap: wrap; }
   .field-pair { grid-template-columns: 1fr; }

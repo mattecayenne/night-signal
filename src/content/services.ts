@@ -21,7 +21,7 @@ export const services: readonly Service[] = [
     name: 'Mix & Master',
     summary: 'From individual tracks to a finished release master.',
     submit: 'Send labeled WAV trackouts aligned to the same start point, your rough mix, and references. Include printed effects that are essential to the sound.',
-    delivery: 'A stereo mix preview for review and a final stereo WAV master. Instrumentals, clean versions, and other alternate exports can be agreed in the quote.',
+    delivery: 'A stereo mix to review and a final stereo WAV master. Instrumentals, clean versions, and other alternate exports can be agreed in the quote.',
     quote: {},
   },
   {
@@ -44,9 +44,9 @@ export const services: readonly Service[] = [
   {
     id: 'lyrics-songwriting',
     name: 'Lyrics & Songwriting',
-    summary: 'Original lyrics, hooks, and verses, or help developing a draft.',
-    submit: 'Tell us the language, mood, subject, and sections you need. Let us know if you have a draft you want to develop.',
-    delivery: 'Original lyrics or help developing the agreed sections of your draft. We confirm credits and rights in the quote.',
+    summary: 'Original lyrics, hooks, and verses, or help developing lyrics you’ve started.',
+    submit: 'Tell us the language, mood, subject, and sections you need. Let us know if you have lyrics you want to develop.',
+    delivery: 'Original lyrics or help developing the sections you’ve started. We confirm credits and rights in the quote.',
     creativePrompt: 'Share any language, mood, subject, or song sections you have in mind.',
     quote: {},
   },

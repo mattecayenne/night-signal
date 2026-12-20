@@ -25,7 +25,7 @@ export const heroImage = {
 export const demo: Comparison = {
   id: 'after-hours',
   title: 'After Hours',
-  description: 'Original instrumental demo. Same excerpt, level-matched.',
+  description: 'Original studio instrumental. Same excerpt, level-matched.',
   before: 'demo/before.opus',
   after: 'demo/after.opus',
   seconds: 15,

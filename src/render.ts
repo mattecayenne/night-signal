@@ -1,4 +1,5 @@
 import { approvedWork, demo, heroImage, isComparison, type Comparison } from './content/media.ts';
+import { approvedMerch, exampleMerch, merchBuyLinks } from './content/merch.ts';
 import { privacy, terms } from './content/policies.ts';
 import { projectBrief as brief } from './content/project-brief.ts';
 import { services } from './content/services.ts';
@@ -32,6 +33,7 @@ function header(route: Route, context: SiteContext) {
       <a class="brand" href="${link('')}" aria-label="${e(studio.name)}, home">${bat}<span>${e(studio.name)}</span></a>
       <nav aria-label="Main navigation">
         <a href="${link('services')}"${route === 'services' ? ' aria-current="page"' : ''}>Services</a>
+        <a href="${link('merch')}"${route === 'merch' ? ' aria-current="page"' : ''}>Merch</a>
         ${hasWorkPage ? `<a href="${link('work')}"${route === 'work' ? ' aria-current="page"' : ''}>Work</a>` : ''}
         <a class="button button--outline header-cta" href="${link('start')}"${route === 'start' ? ' aria-current="page"' : ''}>Start a project ${arrow}</a>
       </nav>
@@ -54,7 +56,6 @@ function footer(route: Route, context: SiteContext) {
         <a href="${link('terms')}">Service terms</a>
       </nav>
     </div>
-    ${context.preview ? '<div class="frame footer-note">Studio preview</div>' : ''}
   </footer>`;
 }
 
@@ -113,7 +114,7 @@ function home(context: SiteContext) {
     </div>
     <div class="frame hero-inner">
       <div class="hero-copy">
-        ${context.preview ? '<p class="eyebrow"><span></span>Studio preview</p>' : '<p class="eyebrow"><span></span>Independent audio studio</p>'}
+        <p class="eyebrow"><span></span>Independent audio studio</p>
         <h1 id="hero-title">${studio.wordmark.map(word => `<span>${e(word)}</span>`).join(' ')}</h1>
         <p class="hero-line">${copy.line.map(line => `<span>${e(line)}</span>`).join(' ')}</p>
         <p class="hero-genre">${e(copy.hero)}</p>
@@ -192,13 +193,17 @@ function servicePage(context: SiteContext) {
 }
 
 function projectPage(context: SiteContext) {
+  const telegram = studio.social.find(({ platform }) => platform === 'telegram');
   return `<div class="frame subpage project-page">
     ${intro('Start a project', 'Share a short brief so we can understand what you need and put together a quote.')}
     <div class="project-grid">
       <form name="project-brief" id="project-brief" method="post" accept-charset="UTF-8"${context.forms ? ' data-netlify="true" netlify-honeypot="bot-field"' : ' data-preview'} aria-describedby="form-note">
         <input type="hidden" name="form-name" value="project-brief">
         <div hidden><label>Leave this field blank <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <p id="form-note">${context.forms ? 'Fields marked optional can be left blank.' : 'Preview only. You can try the fields; this form does not send or save a brief.'}</p>
+        <p id="form-note">
+          <span data-inquiries-available${context.forms ? '' : ' hidden'}>Fields marked optional can be left blank.</span>
+          <span data-inquiries-unavailable${context.forms ? ' hidden' : ''}>Online inquiries are currently unavailable.${telegram ? ` <a href="${e(telegram.url)}">Message us on Telegram</a>` : ''}</span>
+        </p>
         <div class="field-pair">
           <label>${e(brief.name.label)}<input name="name" type="text" autocomplete="name" required maxlength="${brief.name.maxLength}"></label>
           <label>${e(brief.email.label)}<input name="email" type="email" autocomplete="email" required maxlength="${brief.email.maxLength}"></label>
@@ -227,10 +232,9 @@ function projectPage(context: SiteContext) {
         </div>
         <p class="form-privacy">We use your brief to review the project and reply by email. <a href="${pageUrl('privacy', 'start', context)}">Privacy details</a></p>
         <div class="form-action">
-          <button class="button button--primary" type="submit"${context.forms ? '' : ' disabled'}>${context.forms ? 'Send project request' : 'Sending disabled in preview'} ${arrow}</button>
+          <button class="button button--primary" type="submit"${context.forms ? '' : ' disabled'}>Send project request ${arrow}</button>
         </div>
         <p class="form-feedback" role="status" data-form-status tabindex="-1" hidden></p>
-        ${context.forms ? '' : '<noscript><p class="form-privacy">Service preselection requires JavaScript.</p></noscript>'}
       </form>
       <aside class="project-next" aria-labelledby="next-title">
         <h2 id="next-title">What happens next</h2>
@@ -245,6 +249,30 @@ function projectPage(context: SiteContext) {
   </div>`;
 }
 
+function merchPage(context: SiteContext) {
+  const products = context.preview && !approvedMerch.length ? exampleMerch : approvedMerch;
+  return `<div class="frame subpage merch-page">
+    <div class="sub-intro"><h1>Merch</h1>${approvedMerch.length ? '' : '<p class="intro-copy">First drop coming soon</p>'}</div>
+    ${products.length ? `<div class="merch-grid">${products.map(product => {
+      const { photo, price, availableSizes, estimatedShipping } = product;
+      const src = assetUrl(photo.src, 'merch', context);
+      const priceText = price ? new Intl.NumberFormat('en', { style: 'currency', currency: price.currency }).format(price.amount) : '';
+      const links = context.preview ? [] : merchBuyLinks(product);
+      return `<article class="merch-item" id="${e(product.id)}">
+        <img class="merch-photo" src="${src}"${photo.small ? ` srcset="${assetUrl(photo.small.src, 'merch', context)} ${photo.small.width}w, ${src} ${photo.width}w" sizes="(max-width: 680px) 88vw, (max-width: 1220px) 44vw, 540px"` : ''} width="${photo.width}" height="${photo.height}" alt="${e(photo.alt)}" decoding="async">
+        <div class="merch-item-heading"><h2>${e(product.name)}</h2>${priceText ? `<p class="merch-price">${e(priceText)}</p>` : ''}</div>
+        <p>${e(product.description)}</p>
+        ${availableSizes.length || estimatedShipping ? `<dl class="merch-info">
+          ${availableSizes.length ? `<div><dt>Sizes</dt><dd>${e(availableSizes.join(', '))}</dd></div>` : ''}
+          ${estimatedShipping ? `<div><dt>Estimated shipping</dt><dd>${e(estimatedShipping)}</dd></div>` : ''}
+        </dl>` : ''}
+        ${product.sizeGuide ? `<details class="merch-size-guide"><summary>Size guide</summary><p>${e(product.sizeGuide)}</p></details>` : ''}
+        ${links.length ? `<div class="merch-buy">${links.map(({ label, name, url }) => `<a class="button button--primary" href="${e(url)}" aria-label="${e(name)}">${e(label)}${arrow}</a>`).join('')}</div>` : ''}
+      </article>`;
+    }).join('')}</div>` : ''}
+  </div>`;
+}
+
 function workPage(context: SiteContext) {
   return `<div class="frame subpage work-page">
     ${intro('Selected work', 'Approved releases and before-and-after excerpts.')}
@@ -254,14 +282,12 @@ function workPage(context: SiteContext) {
   </div>`;
 }
 
-function policyPage(route: 'privacy' | 'terms', context: SiteContext) {
+function policyPage(route: 'privacy' | 'terms') {
   const entries = route === 'privacy' ? privacy : terms;
+  const description = route === 'privacy' ? 'How we handle inquiries, payment information, and project files.' : 'How we agree on scope, payment, and delivery.';
   return `<div class="frame subpage policy-page">
-    ${intro(titles[route], context.preview ? 'Draft for owner review before launch.' : copy.description)}
-    ${entries.map(item => {
-      const body = item.body.trim() || (context.preview ? item.preview : undefined);
-      return body ? `<section><h2>${e(item.title)}</h2><p>${e(body)}</p></section>` : '';
-    }).join('')}
+    ${intro(titles[route], description)}
+    ${entries.filter(item => item.body.trim()).map(item => `<section><h2>${e(item.title)}</h2><p>${e(item.body)}</p></section>`).join('')}
     ${studio.email ? `<p><a href="mailto:${e(studio.email)}">${e(studio.email)}</a></p>` : ''}
   </div>`;
 }
@@ -291,10 +317,11 @@ export function renderBody(route: Route, context: SiteContext) {
   const pages = {
     '': () => home(context),
     services: () => servicePage(context),
+    merch: () => merchPage(context),
     start: () => projectPage(context),
     work: () => workPage(context),
-    privacy: () => policyPage('privacy', context),
-    terms: () => policyPage('terms', context),
+    privacy: () => policyPage('privacy'),
+    terms: () => policyPage('terms'),
   };
   const playerNeeded = route === 'work' ? approvedWork.some(isComparison) : route === '' && (featured || context.preview);
   return `${header(route, context)}

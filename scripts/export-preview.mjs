@@ -12,6 +12,7 @@ await mkdir(preview, { recursive: true });
 for (const asset of ['favicon.svg', 'studio.css', 'fonts', 'icons', 'media', 'scripts']) {
   await cp(new URL(`public/${asset}`, root), at(asset), { recursive: true });
 }
+await cp(new URL('assets/merch/', root), at('media/merch/'), { recursive: true });
 await mkdir(at('demo/'), { recursive: true });
 for (const file of ['before.opus', 'after.opus']) {
   await cp(new URL(`assets/${file}`, root), at(`demo/${file}`));

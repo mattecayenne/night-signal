@@ -1,9 +1,10 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { studioMode } from '../../site.ts';
 
 export const getStaticPaths: GetStaticPaths = () => {
-  if (import.meta.env.PUBLIC_STUDIO_MODE === 'production') return [];
+  if (studioMode(import.meta.env.PUBLIC_STUDIO_MODE) === 'production') return [];
   return ['before', 'after'].map(version => ({ params: { version } }));
 };
 

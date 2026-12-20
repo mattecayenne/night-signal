@@ -1,12 +1,15 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { renderBody, renderHead } from '../src/render.ts';
-import { routes } from '../src/site.ts';
+import { routes, studioMode } from '../src/site.ts';
 
 const root = new URL('../', import.meta.url);
 const preview = new URL('preview/', root);
 const at = (relativePath) => new URL(relativePath, preview);
-const context = { preview: true, forms: false, filePreview: true };
+const context = {
+  preview: true, forms: false, filePreview: true,
+  merchTestCheckout: studioMode(process.env.PUBLIC_STUDIO_MODE) === 'staging',
+};
 
 await mkdir(preview, { recursive: true });
 for (const asset of ['favicon.svg', 'studio.css', 'fonts', 'icons', 'media', 'scripts']) {

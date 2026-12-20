@@ -2,7 +2,12 @@ import { approvedWork, isComparison } from './content/media.ts';
 import { studio } from './content/studio.ts';
 
 export type Route = '' | 'services' | 'merch' | 'start' | 'work' | 'privacy' | 'terms';
-export type SiteContext = { preview: boolean; forms: boolean; filePreview?: boolean };
+export type SiteContext = { preview: boolean; forms: boolean; filePreview?: boolean; merchTestCheckout?: boolean };
+
+export function studioMode(configured?: string, deployContext = process.env.CONTEXT) {
+  if (deployContext === 'production' || configured === 'production') return 'production';
+  return configured === 'staging' ? 'staging' : 'preview';
+}
 
 export const titles: Record<Route, string> = {
   '': studio.name,

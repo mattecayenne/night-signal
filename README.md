@@ -62,7 +62,11 @@ The built-in image generator produced the atmospheric speaker-grille photograph.
 
 The two examples and their generated clothing photos are for staging. Public builds display “First drop coming soon” until `approvedMerch` contains a product. Add approved product images to `public/media/` and use relative asset paths such as `media/approved-tee.webp`. Enter the real price and currency, sizes currently available, size guide, and estimated shipping before listing a product.
 
-Set `checkout.item` to a Stripe Payment Link when the hosted checkout handles size selection. Use `checkout.sizes` for links that sell a specific size. The site renders checkout links only for approved products on public builds and only accepts `https://buy.stripe.com/` Payment Links. Confirm the product, price, size, and shipping settings in the Stripe Dashboard before releasing a link. [Stripe Payment Links](https://docs.stripe.com/payment-links/share)
+Set `checkout.item` to a live Stripe Payment Link when the hosted checkout handles size selection. Use `checkout.sizes` for live links that sell a specific size. The public catalog displays a price and a Buy button only when an approved product has both a configured price and a valid Stripe link. Confirm the product, price, size, and shipping settings in the Stripe Dashboard before releasing a link. [Stripe Payment Links](https://docs.stripe.com/payment-links/share)
+
+Use `testCheckout` for a separate sandbox price and size links. To see the tee’s sandbox checkout locally, run `PUBLIC_STUDIO_MODE=staging npm run build` then `npm run preview`, or run `PUBLIC_STUDIO_MODE=staging npm run preview:files` and open `preview/merch/index.html`. For hosted staging, limit visitor access to the studio before setting `PUBLIC_STUDIO_MODE=staging` in that deploy context. Other non-production builds show the catalog without checkout links.
+
+Netlify's production context is pinned to `PUBLIC_STUDIO_MODE=production`. The build also treats Netlify `CONTEXT=production` as production if the mode variable is overridden. After an approved release, check the custom domain’s `/merch/` response for the expected public catalog and confirm it contains no `buy.stripe.com/test_` links or staging garments. For a manual public deploy, build with `PUBLIC_STUDIO_MODE=production` and publish that output. [Netlify deploy contexts](https://docs.netlify.com/deploy/deploy-overview/#deploy-contexts)
 
 The built-in image generator produced the staging photos, optimized at 480 and 960 pixels in `assets/merch/`.
 

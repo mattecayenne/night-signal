@@ -1,6 +1,6 @@
 ---
 import { renderBody, renderHead } from '../render.ts';
-import { routes, type Route } from '../site.ts';
+import { routes, studioMode, type Route } from '../site.ts';
 import { studio } from '../content/studio.ts';
 import { policiesReady } from '../content/policies.ts';
 
@@ -9,14 +9,15 @@ export function getStaticPaths() {
 }
 
 const { route } = Astro.props as { route: Route };
-const preview = import.meta.env.PUBLIC_STUDIO_MODE !== 'production';
+const mode = studioMode(import.meta.env.PUBLIC_STUDIO_MODE);
+const preview = mode !== 'production';
 const forms = import.meta.env.PROD && import.meta.env.PUBLIC_STUDIO_FORMS === 'enabled';
 
 if (!preview && (!studio.ownerApproved || !studio.email?.trim() || !policiesReady || !forms)) {
   throw new Error('Before the public build, complete the privacy and service terms, add the studio email, enable the Netlify form, and confirm owner approval.');
 }
 
-const context = { preview, forms };
+const context = { preview, forms, merchTestCheckout: mode === 'staging' };
 ---
 <!doctype html>
 <html lang="en">

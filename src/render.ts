@@ -1,5 +1,5 @@
 import { approvedWork, demo, heroImage, isComparison, type Comparison } from './content/media.ts';
-import { approvedMerch, exampleMerch, merchBuyLinks } from './content/merch.ts';
+import { approvedMerch, exampleMerch, merchPurchase } from './content/merch.ts';
 import { privacy, terms } from './content/policies.ts';
 import { projectBrief as brief } from './content/project-brief.ts';
 import { services } from './content/services.ts';
@@ -251,23 +251,39 @@ function projectPage(context: SiteContext) {
 
 function merchPage(context: SiteContext) {
   const products = context.preview && !approvedMerch.length ? exampleMerch : approvedMerch;
+  const checkoutMode = context.preview ? (context.merchTestCheckout ? 'test' : undefined) : 'live';
   return `<div class="frame subpage merch-page">
     <div class="sub-intro"><h1>Merch</h1>${approvedMerch.length ? '' : '<p class="intro-copy">First drop coming soon</p>'}</div>
     ${products.length ? `<div class="merch-grid">${products.map(product => {
-      const { photo, price, availableSizes, estimatedShipping } = product;
+      const { photo, availableSizes, estimatedShipping } = product;
       const src = assetUrl(photo.src, 'merch', context);
-      const priceText = price ? new Intl.NumberFormat('en', { style: 'currency', currency: price.currency }).format(price.amount) : '';
-      const links = context.preview ? [] : merchBuyLinks(product);
+      const purchase = checkoutMode ? merchPurchase(product, checkoutMode) : undefined;
+      const sandbox = checkoutMode === 'test' ? '<span class="merch-sandbox">Stripe sandbox</span>' : '';
       return `<article class="merch-item" id="${e(product.id)}">
         <img class="merch-photo" src="${src}"${photo.small ? ` srcset="${assetUrl(photo.small.src, 'merch', context)} ${photo.small.width}w, ${src} ${photo.width}w" sizes="(max-width: 680px) 88vw, (max-width: 1220px) 44vw, 540px"` : ''} width="${photo.width}" height="${photo.height}" alt="${e(photo.alt)}" decoding="async">
-        <div class="merch-item-heading"><h2>${e(product.name)}</h2>${priceText ? `<p class="merch-price">${e(priceText)}</p>` : ''}</div>
+        <div class="merch-item-heading"><h2>${e(product.name)}</h2></div>
         <p>${e(product.description)}</p>
         ${availableSizes.length || estimatedShipping ? `<dl class="merch-info">
           ${availableSizes.length ? `<div><dt>Sizes</dt><dd>${e(availableSizes.join(', '))}</dd></div>` : ''}
           ${estimatedShipping ? `<div><dt>Estimated shipping</dt><dd>${e(estimatedShipping)}</dd></div>` : ''}
         </dl>` : ''}
         ${product.sizeGuide ? `<details class="merch-size-guide"><summary>Size guide</summary><p>${e(product.sizeGuide)}</p></details>` : ''}
-        ${links.length ? `<div class="merch-buy">${links.map(({ label, name, url }) => `<a class="button button--primary" href="${e(url)}" aria-label="${e(name)}">${e(label)}${arrow}</a>`).join('')}</div>` : ''}
+        ${!purchase ? '<div class="merch-buy"><p class="merch-availability">Coming soon</p></div>' : purchase.sizes ? `<div class="merch-buy" data-merch-purchase data-product-name="${e(product.name)}">
+          <div class="merch-buy-heading"><p class="merch-price">${e(purchase.price)}</p>${sandbox}</div>
+          <div class="merch-buy-actions">
+            <label for="size-${e(product.id)}">Size</label>
+            <select id="size-${e(product.id)}" data-merch-size disabled>
+              ${purchase.sizes.map(({ size, url }) => `<option value="${e(size)}"${url ? ` data-checkout="${e(url)}"` : ''}${size === purchase.first.size ? ' selected' : ''}>${e(size)}${url ? '' : ' — Coming soon'}</option>`).join('')}
+            </select>
+            <a class="button button--primary" data-merch-buy href="${e(purchase.first.url)}" aria-label="${e(`Buy ${product.name}, size ${purchase.first.size}`)}">Buy${arrow}</a>
+            <p class="merch-availability" data-merch-status role="status" hidden>Coming soon</p>
+          </div>
+          ${purchase.sizes.some(size => !size.url) ? `<p class="merch-availability">Coming soon in ${e(purchase.sizes.filter(size => !size.url).map(({ size }) => size).join(', '))}.</p>` : ''}
+          <noscript>${purchase.sizes.filter(({ size, url }) => url && size !== purchase.first.size).map(({ size, url }) => `<a class="button button--outline" href="${e(url ?? '')}">Buy ${e(size)}</a>`).join('')}</noscript>
+        </div>` : `<div class="merch-buy">
+          <div class="merch-buy-heading"><p class="merch-price">${e(purchase.price)}</p>${sandbox}</div>
+          ${button('Buy', purchase.item)}
+        </div>`}
       </article>`;
     }).join('')}</div>` : ''}
   </div>`;
@@ -328,5 +344,6 @@ export function renderBody(route: Route, context: SiteContext) {
     <main id="main" tabindex="-1">${pages[route]()}</main>
     ${footer(route, context)}
     ${playerNeeded ? `<script src="${assetUrl('scripts/player.js', route, context)}" defer></script>` : ''}
+    ${route === 'merch' ? `<script src="${assetUrl('scripts/merch.js', route, context)}" defer></script>` : ''}
     ${route === 'start' ? `<script src="${assetUrl('scripts/project.js', route, context)}" defer></script>` : ''}`;
 }

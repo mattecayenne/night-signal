@@ -2,9 +2,10 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { readFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import { exampleMerchPhotos } from '../../../content/merch.ts';
+import { studioMode } from '../../../site.ts';
 
 export const getStaticPaths: GetStaticPaths = () => {
-  if (import.meta.env.PUBLIC_STUDIO_MODE === 'production') return [];
+  if (studioMode(import.meta.env.PUBLIC_STUDIO_MODE) === 'production') return [];
   return exampleMerchPhotos.map(photo => ({ params: { image: basename(photo, '.webp') } }));
 };
 
